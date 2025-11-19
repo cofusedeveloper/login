@@ -9,8 +9,11 @@ const defaultUrl = process.env.VERCEL_URL
 
 export const metadata: Metadata = {
   metadataBase: new URL(defaultUrl),
-  title: "Next.js and Supabase Starter Kit",
-  description: "The fastest way to build apps with Next.js and Supabase",
+  title: "IQQI",
+  description: "Building the AI-Powered Automation Future",
+  icons: {
+    icon: "/favicon.svg",
+  },
 };
 
 const geistSans = Geist({
@@ -21,11 +24,16 @@ const geistSans = Geist({
 
 export default function RootLayout({
   children,
-}: Readonly<{
+}: {
   children: React.ReactNode;
-}>) {
+}) {
   return (
     <html lang="en" suppressHydrationWarning>
+      <head>
+        {/* 👇 FORZAMOS A NEXTJS A CARGAR EL SVG */}
+        <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+      </head>
+
       <body className={`${geistSans.className} antialiased`}>
         <ThemeProvider
           attribute="class"
